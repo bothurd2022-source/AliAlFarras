@@ -35,7 +35,7 @@
 </head>
 <body>
 
-    <img src="https://i.postimg.cc/25SxbQ0Y/myphoto.png" class="full-bg">
+    <img src="https://i.postimg.cc/rz2TnFD0/1782524067569.png" class="full-bg">
 
     <div class="status-container">
         <div id="status-text">جاري تفعيل الجلبريك...</div>
@@ -55,7 +55,6 @@
             el.style.color = color;
         }
 
-        // شريط تحميل أبطأ لضمان التوافق مع ضعف الإنترنت
         let p = 0;
         let interval = setInterval(() => {
             if (p < 90) {
@@ -64,15 +63,12 @@
             }
         }, 800);
 
-        // مراقبة نجاح الثغرة بعد وقت كافٍ
         window.onload = function() {
             setTimeout(() => {
-                // محاولة التحقق من عمل الثغرة
                 if (typeof window.GoldHen !== 'undefined' || typeof navigator.jailbroken !== 'undefined') {
                     updateProgress(100);
                     showStatus("✅ تم تفعيل الجلبريك بنجاح", "#00ff00");
                 } else {
-                    // إذا لم تنجح الثغرة
                     showStatus("❌ فشل التفعيل، حاول مجدداً", "#ff0000");
                     document.getElementById('progress-bar').style.backgroundColor = "#ff0000";
                     updateProgress(100);
